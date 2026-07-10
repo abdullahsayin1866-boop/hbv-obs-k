@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankara Hacı Bayram Veli Üniversitesi - Öğrenci Bilgi Sistemi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* --- SOL MENÜ PANELİ (SIDEBAR) --- */
+        .sidebar {
+            width: 260px;
+            background-color: #111e38; /* Ekrandaki koyu lacivert tonu */
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+            border-right: 1px solid #0d172b;
+        }
+
+        .logo-section {
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-box {
+            background-color: #d11218; /* Kırmızı logo arka planı */
+            color: white;
+            display: inline-block;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 16px;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .logo-box span {
+            font-size: 11px;
+            font-weight: normal;
+            display: block;
+        }
+
+        .univ-text {
+            font-size: 13px;
+            color: #d1d8e5;
+            line-height: 1.4;
+        }
+
+        .obs-title {
+            text-align: center;
+            padding: 15px 0;
+            font-size: 14px;
+            color: #ffffff;
+            font-weight: normal;
+        }
+
+        .menu-list {
+            list-style: none;
+            overflow-y: auto;
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #b0bed4;
+        }
+
+        .menu-item:hover {
+            background-color: #18294a;
+            color: #ffffff;
+        }
+
+        /* Aktif ve Açık Menü Grubu */
+        .menu-item.active {
+            background-color: #1a2d52;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .sub-menu {
+            background-color: #0b1426;
+            list-style: none;
+        }
+
+        .sub-menu-item {
+            padding: 10px 15px 10px 30px;
+            color: #94a5c2;
+            cursor: pointer;
+        }
+
+        .sub-menu-item:hover {
+            color: #ffffff;
+            background-color: #13203b;
+        }
+
+        .sub-menu-item.selected {
+            background-color: #18294a;
+            color: #ffffff;
+            font-weight: bold;
+            border-left: 3px solid #ffffff;
+        }
+
+        /* --- SAĞ İÇERİK ALANI --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+
+        /* Üst Bar (Header) */
+        .top-header {
+            background-color: #111e38;
+            color: white;
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 13px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #ccc;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Çalışma Alanı (Panel) */
+        .workspace {
+            padding: 15px;
+            overflow-y: auto;
+            font-size: 13px;
+        }
+
+        .panel-title {
+            color: #555;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .filter-row {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-row select {
+            padding: 4px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        /* Sekme Yapısı (Tabs) */
+        .tabs-container {
+            display: flex;
+            border-bottom: 1px solid #ccc;
+            background-color: #f5f5f5;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            border-bottom: none;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .tab.active {
+            background-color: #ffffff;
+            border-color: #ccc;
+            border-bottom: 1px solid #ffffff;
+            margin-bottom: -1px;
+            font-weight: bold;
+        }
+
+        /* Tablo Alanı */
+        .table-container {
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th {
+            background-color: #777777;
+            color: white;
+            text-align: left;
+            padding: 8px;
+            font-weight: normal;
+        }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+
+        .status-fail {
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        .summary-text {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .summary-text span {
+            color: #0000ff;
+            font-weight: bold;
+        }
+
+        .info-note {
+            margin-top: 25px;
+            font-size: 12px;
+            font-style: italic;
+            color: #1a73e8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-section">
+            <div class="logo-box">
+                ankara<br>HBV
+            </div>
+            <div class="univ-text">Ankara Hacı Bayram Veli Üniversitesi</div>
+        </div>
+        <div class="obs-title">Öğrenci Bilgi Sistemi</div>
+        
+        <ul class="menu-list">
+            <li class="menu-item"><span>Genel İşlemler</span> <span>❯</span></li>
+            <li class="menu-item"><span>Ders ve Dönem İşlemleri</span> <span>❯</span></li>
+            <li class="menu-item"><span>Form İşlemleri</span> <span>❯</span></li>
+            <li class="menu-item"><span>Konsey Seçimleri</span> <span>❯</span></li>
+            <li class="menu-item"><span>İlişik Kesme Talebi</span> <span>❯</span></li>
+            
+            <li class="menu-item active"><span>Hazırlık İşlemleri</span> <span>▼</span></li>
+            <ul class="sub-menu">
+                <li class="sub-menu-item">Haz. Sınav Takvimi</li>
+                <li class="sub-menu-item selected">Haz. Not Listesi</li>
+                <li class="sub-menu-item">Haz. Devamsızlık Durumu</li>
+                <li class="sub-menu-item">Hazırlık Ders Programı</li>
+            </ul>
+
+            <li class="menu-item"><span>Başvuru İşlemleri</span> <span>❯</span></li>
+            <li class="menu-item"><span>Kullanıcı İşlemleri</span> <span>❯</span></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="top-header">
+            <div class="header-left">
+                <span>☰ 2025-2026 BAHAR</span>
+            </div>
+            <div class="header-right">
+                <span>🏠</span>
+                <span>🔔 <sub>0</sub></span>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/32" alt="Profil">
+                    </div>
+                    <span>2543100009 - ABDULLAH FARUK SAYIN</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <div class="panel-title">Not Listesi</div>
+            
+            <div class="filter-row">
+                <label>Dönem</label>
+                <select>
+                    <option>2025-2026 DÖNEMİ</option>
+                </select>
+            </div>
+
+            <div class="tabs-container">
+                <div class="tab">Özet Not Durumu</div>
+                <div class="tab">Detaylı Not Durumu</div>
+                <div class="tab active">Yeterlilik ve Yıl Sonu Not Durumu</div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">Sınav Adı</th>
+                            <th style="width: 15%;">Sınav Tarihi</th>
+                            <th style="width: 25%;">Açıklama</th>
+                            <th style="width: 10%;">Not</th>
+                            <th style="width: 10%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Yıl Sonu Genel Sınav</td>
+                            <td>15.06.2026</td>
+                            <td></td>
+                            <td>GR</td>
+                            <td class="status-fail">Başarısız</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-text">
+                Yıl İçi Ortalaması : <span>0</span> Hazırlık Genel Not Ortalaması : <span>0</span> Genel Başarı Durumu : Başarısız
+            </div>
+
+            <div class="info-note">
+                Not: Hazırlık yıl sonu genel başarı durumunu görmek için "Yeterlilik ve Yıl Sonu Not Durumu" sekmesini kontrol ediniz
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
